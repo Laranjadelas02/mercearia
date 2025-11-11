@@ -1,0 +1,75 @@
+/* Reset e fonte */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; transition: all 0.3s ease; }
+body { background-color: #f5f5f5; color: #333; }
+
+/* Header */
+.title {
+    display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; text-align: center;
+    padding: 20px; background-color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100;
+}
+.title h1 {
+    font-size: 2.5em;
+    background: linear-gradient(90deg, #27ae60, #2ecc71);
+    background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;
+}
+.title img {
+    width: 100px; height: 100px; border-radius: 50%; object-fit: cover;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15); transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.title img:hover { transform: scale(1.1); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+#cart-toggle {
+    background-color: #27ae60; color: #fff; border: none; padding: 10px 16px; border-radius: 12px;
+    cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 8px;
+}
+#cart-toggle:hover { background-color: #219150; }
+
+/* Produtos */
+.productslist { padding: 20px; }
+.productslist h2 { text-align: center; color: #27ae60; margin-bottom: 10px; }
+.productslist p { text-align: center; color: #555; margin-bottom: 30px; }
+.productslist ul { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; justify-content: center; }
+.productslist li {
+    background-color: #fff; padding: 20px; border-radius: 16px; width: 220px; text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08); display: flex; flex-direction: column; align-items: center;
+}
+.productslist li:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+.productslist img { width: 100%; height: 150px; border-radius: 12px; object-fit: cover; margin-bottom: 12px; transition: transform 0.3s ease, filter 0.3s ease; }
+.productslist img:hover { transform: scale(1.05); filter: brightness(1.1); }
+.productslist h3 { color: #27ae60; margin-bottom: 8px; font-size: 1.2em; font-weight: 600; }
+.productslist .description { font-size: 0.9em; color: #777; margin-bottom: 10px; min-height: 45px; }
+.productslist .price { font-weight: bold; color: #e67e22; margin-bottom: 12px; font-size: 1em; }
+.productslist button {
+    background: linear-gradient(90deg, #27ae60, #2ecc71); color: #fff; border: none; padding: 10px 20px;
+    border-radius: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.productslist button:hover { background: linear-gradient(90deg, #219150, #1e8f49); transform: scale(1.05); }
+
+/* Carrinho painel */
+.cart-panel {
+    position: fixed; top: 0; right: -400px; width: 350px; height: 100%; background: #fff;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.2); padding: 20px; display: flex; flex-direction: column; z-index: 200;
+    transition: right 0.3s ease;
+}
+.cart-panel.open { right: 0; }
+.cart-panel h2 { margin-bottom: 15px; color: #27ae60; text-align: center; }
+.cart-panel ul { list-style: none; flex-grow: 1; overflow-y: auto; padding: 0; }
+.cart-panel li { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #f9f9f9; margin-bottom: 10px; border-radius: 8px; }
+.cart-panel li button { background-color: #e74c3c; color: #fff; border: none; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+.cart-panel li button:hover { background-color: #c0392b; }
+.cart-total { font-weight: bold; margin-top: 10px; text-align: right; font-size: 1.1em; }
+
+/* Overlay */
+#overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4);
+    opacity: 0; visibility: hidden; transition: opacity 0.3s ease; z-index: 100;
+}
+#overlay.active { opacity: 1; visibility: visible; }
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .productslist li { width: 45%; }
+}
+@media (max-width: 480px) {
+    .productslist li { width: 90%; }
+    .title { flex-direction: column; gap: 10px; }
+}

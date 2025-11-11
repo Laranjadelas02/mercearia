@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMS Market</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="title">
+        <h1>Bem-Vindo A KMS Market</h1>
+        <img src="img/KMS Market.png" alt="KMS Market Logo">
+        <button id="cart-toggle" title="Ver Carrinho">
+            🛒 <span id="cart-counter">0</span>
+        </button>
+    </header>
+
+    <main class="main-content">
+        <section class="productslist">
+            <h2>Como podemos ajudar?</h2>
+            <p>Confira nossos produtos fresquinhos e de qualidade!</p>
+            <ul id="products-container"></ul>
+        </section>
+    </main>
+
+    <!-- Carrinho flutuante -->
+    <aside id="cart-panel" class="cart-panel">
+        <h2>Seu Carrinho</h2>
+        <ul id="cart-items"></ul>
+        <div class="cart-total">
+            Total: R$ <span id="cart-total">0.00</span>
+        </div>
+        <button id="close-cart">Fechar</button>
+    </aside>
+
+    <div id="overlay"></div>
+
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>
